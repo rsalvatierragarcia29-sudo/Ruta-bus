@@ -18,10 +18,58 @@ Esta carpeta contiene el proyecto completo listo para compilarse como una aplica
 ## Cómo compilarlo en tu propia computadora (opcional)
 Requiere Node.js 20+ y Android Studio instalados:
 ```bash
-npm install
-npx cap add android
-python3 scripts/inject_permissions.py
-npx cap sync android
-cd android && ./gradlew assembleDebug
+name: Compilar APK de RutaBus
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Organizar carpetas
+        run: |
+          mkdir -p www scripts
+          if [ -f index.html ]; then mv index.html www/; fi
+          if [ -f styles.css ]; then mv styles.css www/; fi
+          if [ -f app.js ]; then mv app.js www/; fi
+          if [ -f inject_permissions.py ]; then mv inject_permissions.py scripts/; fi
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear proyecto Android con Capacitor
+        run: |
+          npx cap add android
+          python3 scripts/inject_permissions.py
+          npx cap sync android
+
+      - name: Compilar APK Debug
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Subir APK listo para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: RutaBus-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 El archivo `.apk` quedará en `android/app/build/outputs/apk/debug/app-debug.apk`.
