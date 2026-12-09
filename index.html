@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>RutaBus — Registro de Rutas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Barra superior de búsqueda -->
+  <header class="top-bar">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="Buscar lugar o parada..." autocomplete="off" />
+      <button id="search-btn" type="button" aria-label="Buscar">Buscar</button>
+    </div>
+    <ul id="search-results" class="search-results hidden"></ul>
+  </header>
+
+  <!-- Botón flotante para centrar en ubicación actual -->
+  <button id="locate-btn" class="fab-locate" type="button" title="Mi ubicación actual">
+    <span class="dot-icon"></span>
+  </button>
+
+  <!-- Banner de estado cuando se está viendo una ruta guardada -->
+  <div id="viewing-banner" class="viewing-banner hidden">
+    <div class="viewing-info">
+      <strong id="viewing-title">Ruta guardada</strong>
+      <span id="viewing-meta"></span>
+    </div>
+    <button id="exit-view-btn" type="button" class="btn-small">Volver al mapa</button>
+  </div>
+
+  <!-- Panel inferior de control -->
+  <section class="bottom-panel">
+    <div id="recording-stats" class="recording-stats hidden">
+      <div class="stat">
+        <span class="stat-label">Estado</span>
+        <span class="stat-value recording-pulse">Grabando</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Tiempo</span>
+        <span id="stat-time" class="stat-value">00:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Distancia</span>
+        <span id="stat-dist" class="stat-value">0.00 km</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Puntos</span>
+        <span id="stat-points" class="stat-value">0</span>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button id="start-btn" type="button" class="btn btn-primary">Iniciar ruta</button>
+      <button id="stop-btn" type="button" class="btn btn-danger hidden">Detener</button>
+      <button id="folder-btn" type="button" class="btn btn-secondary">
+        Carpeta (<span id="saved-count">0</span>)
+      </button>
+    </div>
+  </section>
+
+  <!-- Modal: Registrar ruta al detener -->
+  <div id="save-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Registrar ruta</h2>
+      <form id="save-form">
+        <label>
+          Nombre de la ruta
+          <input id="field-route-name" type="text" placeholder="Ej. Heredia - San José" required />
+        </label>
+        <label>
+          Nombre del autobús / empresa
+          <input id="field-bus-name" type="text" placeholder="Ej. Buseta Rápida / Tuasa" required />
+        </label>
+        <label>
+          Ruta del autobús (ramal o recorrido)
+          <input id="field-bus-route" type="text" placeholder="Ej. Por pista / Por Tibás" required />
+        </label>
+        <div class="row-2">
+          <label>
+            Precio (₡)
+            <input id="field-price" type="number" min="0" step="5" placeholder="650" required />
+          </label>
+          <label>
+            Fecha de subida
+            <input id="field-date" type="date" required />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            Hora de subida
+            <input id="field-start-time" type="time" required />
+          </label>
+          <label>
+            Hora de bajada
+            <input id="field-end-time" type="time" required />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="discard-btn" type="button" class="btn btn-ghost">Descartar</button>
+          <button type="submit" class="btn btn-primary">Guardar en carpeta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Panel lateral / modal: Carpeta de rutas guardadas -->
+  <div id="folder-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card folder-card">
+      <div class="folder-header">
+        <h2>Carpeta de rutas</h2>
+        <div class="folder-header-actions">
+          <button id="export-csv-btn" type="button" class="btn-small">Exportar CSV</button>
+          <button id="close-folder-btn" type="button" class="btn-small btn-ghost">Cerrar</button>
+        </div>
+      </div>
+      <div id="routes-list" class="routes-list"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

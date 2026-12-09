@@ -1,0 +1,8 @@
+{
+  "appId": "com.rutabus.tracker",
+  "appName": "RutaBus",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

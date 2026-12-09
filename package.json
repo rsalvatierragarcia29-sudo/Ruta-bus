@@ -1,0 +1,17 @@
+{
+  "name": "ruta-bus-cr",
+  "version": "1.0.0",
+  "description": "Aplicación para registrar rutas de autobús con GPS en segundo plano",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^1.2.15",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
